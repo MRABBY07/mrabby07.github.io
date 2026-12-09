@@ -1,4 +1,4 @@
-:root{--carbon:#171C21;--slate:#4D5A64;--rule:#D3D0C9;--glass:#F1EFEB;--white:#FFFFFF;--cobalt:#1D4ED8;--cobalt-dark:#173EA8;--resin:#B86E00;--ghost:#A9B5BC;--measure:68ch}
+:root{--carbon:#171C21;--slate:#4D5A64;--rule:#D3D0C9;--glass:#FFFFFF;--white:#FFFFFF;--cobalt:#1D4ED8;--cobalt-dark:#173EA8;--resin:#B86E00;--ghost:#A9B5BC;--measure:68ch}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;color-scheme:light}
 body{margin:0;background:var(--glass);color:var(--carbon);font:400 1.0625rem/1.65 "Source Serif 4",Georgia,serif}
@@ -48,7 +48,7 @@ section{padding:clamp(44px,6vw,76px) 0;border-top:1px solid var(--rule)}
 .three a{font-family:"Familjen Grotesk",sans-serif;font-weight:600}
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,64px);align-items:start;margin-top:26px}
 .split.rev{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
-figure{margin:0}.fig{background:var(--white);padding:18px}
+figure{margin:0}.fig{background:#F4F6F9;padding:18px}
 .fig-cap{font-size:.92rem;color:var(--slate);margin-top:10px;line-height:1.45}.fig-cap b{color:var(--carbon)}
 figure img{display:block;width:100%;height:auto}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
@@ -105,3 +105,14 @@ footer p{margin:.4em 0}
 .hn-eq{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
 .hn-eq math{font-size:1.45rem;margin:0}
 .hn-eq p{margin:0;flex:1 1 280px}
+/* Deep blue top band */
+.hero{background:linear-gradient(135deg,#0F2747 0%,#173A66 100%);color:#fff}
+.hero h1,.hero .title{color:#fff}
+.hero .prev,.hero .lede,.hero p{color:#D5DCE3}
+.hero a:not(.btn){color:#fff}
+.hero .btn{border-color:#fff;color:#fff}
+.hero .btn:hover{background:#fff;color:#171C21}
+.hero .btn.solid{background:#3B6EF0;border-color:#3B6EF0;color:#fff}
+.hero .btn.solid:hover{background:#fff;border-color:#fff;color:#0F2747}
+.hero .headshot{border-color:#fff}
+.hero+.spectrum{border-top-color:transparent}

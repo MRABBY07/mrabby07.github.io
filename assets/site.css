@@ -116,3 +116,4 @@ footer p{margin:.4em 0}
 .hero .btn.solid:hover{background:#fff;border-color:#fff;color:#0F2747}
 .hero .headshot{border-color:#fff}
 .hero+.spectrum{border-top-color:transparent}
+.split.solo{grid-template-columns:minmax(0,1fr)}

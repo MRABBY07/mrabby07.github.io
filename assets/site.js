@@ -36,6 +36,42 @@ if(wb){const W=560,PH=170,L=8,pw=W-16;const svg=el('svg',{class:'chart',viewBox:
  const up=()=>{const l=+inp.value;o.textContent=l.toFixed(2);pth.setAttribute('d',line(i=>(1-l)*xs[i]+l*F[i],26+PH))};inp.addEventListener('input',up);up();
 }
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(v=>{v.autoplay=false;v.pause()});
+// Graphite: three AB-stacked graphene layers rotating in 3D
+{const cv=document.getElementById('graphite');
+if(cv){const ctx=cv.getContext('2d'),A=1.42,D=3.35,R=11.5,atoms=[],bonds=[];
+ // honeycomb: two atoms per unit cell; layer 1 shifted by one bond (AB stacking)
+ const a1=[A*1.5,A*Math.sqrt(3)/2],a2=[A*1.5,-A*Math.sqrt(3)/2];
+ for(let L=0;L<3;L++){const sh=L%2?A:0,base=atoms.length;
+  for(let i=-14;i<=14;i++)for(let k=-14;k<=14;k++)for(const b of [0,A]){const x=i*a1[0]+k*a2[0]+b+sh,y=i*a1[1]+k*a2[1];if(Math.hypot(x,y)<R)atoms.push({x,y,z:(L-1)*D,L})}
+  for(let p=base;p<atoms.length;p++)for(let q=p+1;q<atoms.length;q++){const d=Math.hypot(atoms[p].x-atoms[q].x,atoms[p].y-atoms[q].y);if(d<A*1.05)bonds.push([p,q])}}
+ // faint interlayer links where atoms sit directly above each other
+ const vdw=[];for(let p=0;p<atoms.length;p++)for(let q=p+1;q<atoms.length;q++){const u=atoms[p],v=atoms[q];if(v.L==u.L+1&&Math.hypot(u.x-v.x,u.y-v.y)<.05)vdw.push([p,q])}
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');let W=0,H=0,dpr=1,cx=0,cy=0,sc=1,mx=0,my=0,tx=0,ty=0,run=true,t0=performance.now();
+ const size=()=>{const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;const narrow=W<820;cx=narrow?W*.5:W*.68;cy=narrow?H*.3:H*.52;sc=(narrow?Math.min(W,H)*.044:Math.min(W*.5,H*1.1)*.05)};
+ const P=[];
+ const frame=now=>{const t=(now-t0)/1000;mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+  const ry=t*.12+mx*.5,rx=-1.05+Math.sin(t*.21)*.12+my*.3,rz=t*.05;
+  const cyr=Math.cos(ry),syr=Math.sin(ry),cxr=Math.cos(rx),sxr=Math.sin(rx),czr=Math.cos(rz),szr=Math.sin(rz),f=34;
+  for(let n=0;n<atoms.length;n++){const a=atoms[n];let x=a.x*czr-a.y*szr,y=a.x*szr+a.y*czr,z=a.z;
+   let x2=x*cyr+z*syr,z2=-x*syr+z*cyr;let y2=y*cxr-z2*sxr,z3=y*sxr+z2*cxr;const k=f/(f+z3);P[n]=[cx+x2*k*sc,cy+y2*k*sc,z3,k]}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  const dz=z=>Math.max(0,Math.min(1,(z+14)/28)); // 0 near, 1 far
+  ctx.lineCap='round';
+  for(const [p,q] of vdw){const u=P[p],v=P[q];ctx.strokeStyle=`rgba(240,180,76,${.16*(1-dz((u[2]+v[2])/2))})`;ctx.setLineDash([2,4]);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(u[0],u[1]);ctx.lineTo(v[0],v[1]);ctx.stroke()}
+  ctx.setLineDash([]);
+  bonds.sort((b,c)=>(P[c[0]][2]+P[c[1]][2])-(P[b[0]][2]+P[b[1]][2]));
+  for(const [p,q] of bonds){const u=P[p],v=P[q],d=dz((u[2]+v[2])/2);ctx.strokeStyle=`rgba(173,200,255,${.12+.5*(1-d)})`;ctx.lineWidth=(.6+1.6*(1-d))*u[3];ctx.beginPath();ctx.moveTo(u[0],u[1]);ctx.lineTo(v[0],v[1]);ctx.stroke()}
+  const ord=P.map((p,i)=>i).sort((i,j)=>P[j][2]-P[i][2]);
+  for(const i of ord){const p=P[i],d=dz(p[2]),r=(1.2+2.4*(1-d))*p[3]*sc/9;const lit=.25+.75*(1-d);
+   const g=ctx.createRadialGradient(p[0]-r*.35,p[1]-r*.35,r*.1,p[0],p[1],r);g.addColorStop(0,`rgba(255,255,255,${lit})`);g.addColorStop(.55,`rgba(120,160,255,${lit*.85})`);g.addColorStop(1,`rgba(40,80,190,${lit*.2})`);
+   ctx.fillStyle=g;ctx.beginPath();ctx.arc(p[0],p[1],r,0,6.2832);ctx.fill()}
+  if(run&&!reduce.matches)requestAnimationFrame(frame)};
+ size();new ResizeObserver(()=>{size();if(!run||reduce.matches)frame(performance.now())}).observe(cv);
+ cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5});
+ new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;requestAnimationFrame(frame)}run=v}).observe(cv);
+ reduce.addEventListener('change',()=>{if(!reduce.matches)requestAnimationFrame(frame)});
+ requestAnimationFrame(frame);
+ window.__graphite={frame,atoms:atoms.length,bonds:bonds.length};}}
 // Publications filter
 const list=document.getElementById('pubs');
 if(list){const items=[...list.children],btns=[...document.querySelectorAll('[data-filter]')],q=document.getElementById('pub-q'),cnt=document.getElementById('pub-count');let mode='all';

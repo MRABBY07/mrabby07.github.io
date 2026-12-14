@@ -47,7 +47,7 @@ if(cv){const ctx=cv.getContext('2d'),A=1.42,D=3.35,R=11.5,atoms=[],bonds=[];
  // faint interlayer links where atoms sit directly above each other
  const vdw=[];for(let p=0;p<atoms.length;p++)for(let q=p+1;q<atoms.length;q++){const u=atoms[p],v=atoms[q];if(v.L==u.L+1&&Math.hypot(u.x-v.x,u.y-v.y)<.05)vdw.push([p,q])}
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');let W=0,H=0,dpr=1,cx=0,cy=0,sc=1,mx=0,my=0,tx=0,ty=0,run=true,t0=performance.now();
- const size=()=>{const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;const narrow=W<820;cx=narrow?W*.5:W*.68;cy=narrow?H*.3:H*.52;sc=(narrow?Math.min(W,H)*.044:Math.min(W*.5,H*1.1)*.05)};
+ const size=()=>{const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;const narrow=W<820;cx=narrow?W*.42:W*.46;cy=narrow?H*.3:H*.52;sc=(narrow?Math.min(W,H)*.044:Math.min(W*.5,H*1.1)*.05)};
  const P=[];
  const frame=now=>{const t=(now-t0)/1000;mx+=(tx-mx)*.04;my+=(ty-my)*.04;
   const ry=t*.12+mx*.5,rx=-1.05+Math.sin(t*.21)*.12+my*.3,rz=t*.05;
